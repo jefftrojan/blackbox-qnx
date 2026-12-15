@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blackbox • QNX incident replay</title><link rel="stylesheet" href="style.css">
+<header><div class="brand"><i></i>BLACKBOX</div><span class="sub">QNX 8.0 &nbsp; / &nbsp; INCIDENT REPLAY</span><div class="spacer"></div><button id="guide">Field guide</button><button id="audio" aria-pressed="false">♪ Pulse off</button><button id="open">↑ Import pidin</button></header>
+<main>
+<div class="heading"><div><small id="kicker"></small><h1 id="title"></h1></div><div class="actions"><button id="demo">Load example</button><button id="save">↓ Report</button><button class="primary" id="play">▶ Replay incident</button></div></div>
+<section class="layout"><article>
+<div class="bar"><b id="graphTitle">01 SUBSYSTEMS</b><button id="mode">Rover view</button><span id="count"></span><div class="spacer"></div><span id="time"></span></div>
+<div id="board"><svg id="graph" viewBox="0 0 850 390" role="group" aria-label="Thread dependencies"></svg></div>
+<div class="legend"><span>● Outside cycle chain</span><span>● Upstream</span><span>● Possible cycle</span><em id="hint">Arrows point to the wait target</em></div>
+</article>
+<aside><div class="bar"><b>02 &nbsp; INVESTIGATION</b><div class="spacer"></div><span id="flag"></span></div>
+<div class="detail"><small id="phase"></small><h2 id="finding"></h2><p id="why"></p><div id="inspector"></div><button id="cut"></button><p id="note"></p></div></aside></section>
+<section class="timeline"><div class="bar"><b>03 &nbsp; RECORDER</b><span id="index"></span><div class="spacer"></div><button id="prev" aria-label="Previous sample">←</button><button id="next" aria-label="Next sample">→</button></div><div id="ticks"></div><input id="range" aria-label="Scrub capture" type="range" min="0" value="0"></section>
+<footer><span id="status"></span><a href="tutorial.html">Capture on QNX ↗</a><button id="raw">View source rows</button></footer>
+</main>
+<dialog id="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="body"></div></dialog>
+<script type="module" src="app.mjs"></script></html>

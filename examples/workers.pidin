@@ -1,0 +1,6 @@
+# Synthetic example: a reported owner and a non-unique process target
+pid tid name prio STATE Blocked
+201 1 camera 25r REPLY 203
+202 1 encoder 20r MUTEX 203-2 #1
+203 1 workers 18r RECEIVE 1
+203 2 workers 18r MUTEX 202-1 #1

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Debug circular waits on QNX 8.0 | Blackbox</title><link rel="stylesheet" href="style.css">
+<header><a class="brand" href="./"><i></i>BLACKBOX</a> / Field guide</header>
+<main style="max-width:760px;padding:38px 0">
+<small>QNX 8.0 · 5 MINUTE CODELAB</small><h1>Who is waiting for whom?</h1>
+<p>A warehouse rover stops reporting position. Find the pair of threads to investigate first, then repeat the exercise with your own target. The sample is synthetic. You only need a browser for steps 1–3.</p>
+<h2>1. Read one wait</h2><p>Open <a href="./" target="_blank">Blackbox</a> and switch to Wait graph. Choose +20 ms. Select map-cache. The source row reads</p><pre>105 1 map-cache 24r REPLY 103</pre>
+<p>Process 105, thread 1, is waiting for a reply from process 103. A REPLY means the message was received. SEND means the sender is waiting for acceptance. RECEIVE identifies a channel. Drawing a process dependency for that channel would be a mistake.</p>
+<h2>2. Catch the first cycle</h2><p>Turn Pulse on and press Replay incident. The tone changes at +40 ms. Click that sample and inspect planner. Its SEND points to 105 while map-cache still needs a reply from 103. Only one thread per process is visible here. The link to a particular worker is inferred.</p>
+<h2>3. Test a hypothesis</h2><p>At +80 ms, select telemetry and simulate removing its wait. The cycle survives. Restore, select planner, and repeat. The cycle disappears. Four upstream callers lose their path to it. This graph experiment cannot prove the rover recovers. Export Report to inspect the original edges and line numbers.</p>
+<h2>4. Collect real evidence</h2><p>On a QNX 8.0 target such as a QEMU guest with a shell and pidin, copy <a href="capture.sh" download>capture.sh</a> to a writable directory and run</p>
+<pre>sh capture.sh 5 > rover.txt</pre>
+<p>Or capture one snapshot directly on the target</p><pre>pidin -F "%a %b %28n %p %J %B" > one.txt</pre>
+<p>Transfer the text to your host, choose Import pidin and analyze it. Compare one highlighted row against the original file. Check skipped lines and unresolved waits. For a multi-threaded server, inspect all its workers before attributing a stall. If your capture has no cycle, that is a valid result.</p>
+<h2>5. Check your understanding</h2><p>A server has two visible threads. A client is REPLY blocked on its PID. Which worker owes the reply?</p>
+<details><summary>Reveal answer</summary><p>The PID alone cannot tell us. Blackbox leaves that edge unresolved. Use target tracing or application instrumentation to identify the worker. Repeated pidin observations alone cannot establish exact timing or prove deadlock.</p></details>
+<p>Reference the <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/p/pidin.html">QNX 8.0 pidin format codes</a> and <a href="https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.getting_started/topic/s1_msg_mpcs.html">message passing states</a>.</p></main></html>

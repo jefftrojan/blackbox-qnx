@@ -1,0 +1,41 @@
+# Synthetic • warehouse rover
+@@ +0 ms
+pid tid name prio STATE Blocked
+ 101 1 motion 35f READY
+ 102 1 telemetry 12r RUNNING
+ 103 1 planner 28f RECEIVE 1
+ 104 1 recorder 10r RECEIVE 1
+ 105 1 map-cache 24r RECEIVE 2
+ 106 1 lidar 32f NANOSLEEP
+@@ +20 ms
+pid tid name prio STATE Blocked
+ 101 1 motion 35f RUNNING
+ 102 1 telemetry 12r READY
+ 103 1 planner 28f READY
+ 104 1 recorder 10r RECEIVE 1
+ 105 1 map-cache 24r REPLY 103
+ 106 1 lidar 32f NANOSLEEP
+@@ +40 ms
+pid tid name prio STATE Blocked
+ 101 1 motion 35f READY
+ 102 1 telemetry 12r RUNNING
+ 103 1 planner 28f SEND 105
+ 104 1 recorder 10r RECEIVE 1
+ 105 1 map-cache 24r REPLY 103
+ 106 1 lidar 32f NANOSLEEP
+@@ +60 ms
+pid tid name prio STATE Blocked
+ 101 1 motion 35f REPLY 103
+ 102 1 telemetry 12r READY
+ 103 1 planner 28f SEND 105
+ 104 1 recorder 10r RECEIVE 1
+ 105 1 map-cache 24r REPLY 103
+ 106 1 lidar 32f SEND 105
+@@ +80 ms
+pid tid name prio STATE Blocked
+ 101 1 motion 35f REPLY 103
+ 102 1 telemetry 12r REPLY 104
+ 103 1 planner 28f SEND 105
+ 104 1 recorder 10r SEND 105
+ 105 1 map-cache 24r REPLY 103
+ 106 1 lidar 32f SEND 105
